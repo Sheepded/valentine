@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be you be My Valentine 💖</title>
+
+  <!-- Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      text-align: center;
+      margin-top: 100px;
+      font-family: Arial, sans-serif;
+      background-color: #fff0f5;
+    }
+
+    h1 {
+      font-size: 48px;
+      color: #ff4d6d;
+    }
+
+    .buttons {
+      margin-top: 40px;
+      position: relative;
+      height: 200px;
+    }
+
+    button {
+      font-size: 22px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    .yes {
+      background-color: #ff4d6d;
+      color: white;
+      left: 50%;
+      transform: translateX(-120%);
+    }
+
+    .no {
+      background-color: #ccc;
+      left: 50%;
+      transform: translateX(20%);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Esha, Will you be my Valentine? ❤️</h1>
+
+  <div class="buttons">
+    <button class="yes" onclick="celebrate()">Yes 💖</button>
+    <button class="no" onmouseover="runAway()">No 😏</button>
+  </div>
+
+  <script>
+    function runAway() {
+      const noBtn = document.querySelector('.no');
+      const x = Math.random() * 300 - 150;
+      const y = Math.random() * 150 - 75;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function celebrate() {
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+      setTimeout(() => {
+        alert("YAY!!! 💘 I knew you’d say yes 😍");
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
